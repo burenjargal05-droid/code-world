@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CodeWorld — Программчлалын хэлнүүд</title>
+<style>
+:root{--navy:#101d40;--purple:#6654bd;--ink:#17264a;--muted:#58657c;--bg:#f4f6fc}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);font-family:Inter,Arial,sans-serif;color:#1e293b}
+header.hero{background:linear-gradient(120deg,#101d40,#263d78 65%,#6546a4);color:white;padding:54px max(6vw,24px);position:relative;overflow:hidden}
+.hero:after{content:"</>";position:absolute;right:7%;top:20px;font-size:clamp(70px,12vw,130px);font-weight:900;color:#ffffff12}
+.eyebrow{font-size:11px;letter-spacing:2px;color:#7661c7;font-weight:800}
+.hero .eyebrow{color:#c9c3ff}
+.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.08;margin:18px 0 12px;max-width:650px}
+.hero h1 span{color:#d5c9ff}
+.hero p{color:#e0e7ff;max-width:570px;line-height:1.7}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+.hero-actions a{padding:12px 17px;border-radius:9px;text-decoration:none;font-size:13px;font-weight:800}
+.primary-link{background:white;color:#17264a}.secondary-link{border:1px solid #ffffff70;color:white}
+nav{display:flex;gap:24px;flex-wrap:wrap;padding:17px max(6vw,24px);background:white;border-bottom:1px solid #e5e9f2;position:sticky;top:0;z-index:5}
+nav a{font-size:12px;font-weight:800;color:#43516d;text-decoration:none}
+section{padding:42px max(6vw,24px)}
+section.white{background:white}
+h2{font-size:clamp(23px,3vw,30px);font-weight:850;color:var(--ink);margin:7px 0 13px}
+h3{color:#17264a}
+p{font-size:14px;line-height:1.8;color:var(--muted)}
+.card{background:white;border:1px solid #e6eaf2;border-radius:14px;padding:18px;box-shadow:0 3px 12px #263b6810}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:20px}
+.info-grid .card p{margin-bottom:0}
+.language-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:22px}
+.lang-icon{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;font-size:17px;font-weight:900;margin-bottom:12px}
+.tag{display:inline-block;padding:5px 9px;border-radius:20px;background:#edf0fb;color:#5b55a1;font-size:10px;font-weight:700;margin:5px 3px 0 0}
+.table-wrap{overflow-x:auto;border-radius:14px}
+table{width:100%;min-width:540px;border-collapse:collapse;background:white;font-size:13px}
+th,td{text-align:left;padding:14px;border-bottom:1px solid #edf0f5}
+th{background:#edf0fb;color:#28365b}
+.code{background:#121d36;color:#d8e5ff;padding:20px;border-radius:12px;font:13px/1.9 Consolas,monospace;overflow:auto}
+.quiz{max-width:700px;margin-top:22px}
+.quiz-top{display:flex;justify-content:space-between;font-size:12px;font-weight:800;color:#5c4ba9}
+.progress{height:8px;background:#edf0f6;border-radius:10px;overflow:hidden;margin:12px 0 22px}
+.progress div{height:100%;background:#806bd3;width:10%;transition:width .2s}
+#question{font-size:17px;font-weight:800;color:#17264a;line-height:1.5}
+.option{display:block;width:100%;text-align:left;padding:13px;border:1px solid #dce2ee;border-radius:10px;margin-top:10px;background:white;font-size:14px;color:#263653;cursor:pointer}
+.option:hover{border-color:#7661c7;background:#f6f3ff}
+.option:disabled{cursor:default}
+.option.correct{background:#e7f7ef;border-color:#32986b}
+.option.wrong{background:#fff0ed;border-color:#df725f}
+button{font-family:inherit}
+.primary{background:#6654bd;color:white;border:0;border-radius:9px;padding:12px 18px;font-size:13px;font-weight:800;cursor:pointer}
+.primary:disabled{opacity:.45;cursor:not-allowed}
+#feedback{font-size:13px;font-weight:700;margin-top:15px;line-height:1.6}
+.result{text-align:center;padding:24px 8px}
+.result-score{font-size:38px;font-weight:900;color:#6654bd;margin:12px}
+.fact-box{border-radius:16px;padding:26px;background:linear-gradient(120deg,#17294f,#51418b);color:white}
+.fact-box h2{color:white}.fact-box li{line-height:1.9;color:#edf0ff;font-size:14px}
+footer{text-align:center;background:#080f22;color:#cbd5e1;padding:30px 20px}
+footer strong{font-size:20px;color:white}
+footer p{color:#94a3b8;font-size:12px}
+@media(max-width:520px){nav{gap:13px}nav a{font-size:10px}section{padding:32px 19px}.hero{padding:42px 22px}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="eyebrow">LEARN · EXPLORE · CREATE</div>
+  <h1>Код бичиж,<br><span>ирээдүйг бүтээе.</span></h1>
+  <p>Программчлалын хэлнүүдийн ертөнцтэй танилцаж, технологийн цаадах нууцыг нээцгээе.</p>
+  <div class="hero-actions">
+    <a class="primary-link" href="#languages">Хэлнүүдтэй танилцах ↗</a>
+    <a class="secondary-link" href="#quiz">Сорил өгөх →</a>
+  </div>
+</header>
+<nav>
+  <a href="#about">ТАНИЛЦУУЛГА</a><a href="#languages">ХЭЛНҮҮД</a><a href="#compare">ХАРЬЦУУЛАЛТ</a><a href="#quiz">СОРИЛ</a>
+</nav>
+<main>
+<section id="about">
+  <div class="eyebrow">01 / INTRODUCTION</div>
+  <h2>Программчлалын хэл гэж юу вэ?</h2>
+  <p>Программчлалын хэл гэдэг нь компьютерт тодорхой үйлдэл хийлгэх, асуудал шийдвэрлэх, программ болон программ хангамж бүтээхэд ашигладаг дүрэм, тэмдэгт, зааврын систем юм.</p>
+  <div class="card" style="margin-top:18px">
+    <strong>💡 Яагаад хэрэгтэй вэ?</strong>
+    <p>Бидний өдөр тутам ашигладаг гар утасны аппликейшн, вэбсайт, компьютерын тоглоом, хиймэл оюун ухаан зэрэг технологийн ард программчлалын хэлнүүд ажиллаж байдаг.</p>
+  </div>
+  <h3>Үндсэн ойлголтууд</h3>
+  <div class="info-grid">
+    <div class="card"><div style="font-size:24px">⌨️</div><b>Syntax</b><p>Код бичихэд баримтлах хэлний дүрэм.</p></div>
+    <div class="card"><div style="font-size:24px">⚙️</div><b>Algorithm</b><p>Асуудлыг шийдвэрлэх дараалсан алхмууд.</p></div>
+    <div class="card"><div style="font-size:24px">📦</div><b>Variable</b><p>Өгөгдөл хадгалах хувьсагч.</p></div>
+    <div class="card"><div style="font-size:24px">🔁</div><b>Loop</b><p>Үйлдлийг олон удаа давтах бүтэц.</p></div>
+  </div>
+</section>
+<section id="languages" class="white">
+  <div class="eyebrow">02 / PROGRAMMING LANGUAGES</div>
+  <h2>Түгээмэл программчлалын хэлнүүд</h2>
+  <p>Хэл бүр өөрийн гэсэн зориулалт, давуу тал, хэрэглээтэй. Доорх хэлнүүд нь өнөө үед өргөн хэрэглэгддэг жишээнүүд юм.</p>
+  <div class="language-grid">
+    <article class="card"><div class="lang-icon" style="background:#fff3c9;color:#a66b00">Py</div><b>Python</b><p>Энгийн, ойлгомжтой бичиглэлтэй. AI, өгөгдлийн шинжилгээ, автоматжуулалтад ашиглана.</p><span class="tag">AI</span><span class="tag">Data</span></article>
+    <article class="card"><div class="lang-icon" style="background:#ffeadc;color:#b54b16">JS</div><b>JavaScript</b><p>Вэбсайтыг интерактив болгох, веб аппликейшн бүтээхэд өргөн хэрэглэнэ.</p><span class="tag">Web</span><span class="tag">App</span></article>
+    <article class="card"><div class="lang-icon" style="background:#e2edff;color:#2456a0">C++</div><b>C++</b><p>Өндөр гүйцэтгэл шаардсан программ, тоглоом, системийн хөгжүүлэлтэд ашиглана.</p><span class="tag">Games</span><span class="tag">Systems</span></article>
+    <article class="card"><div class="lang-icon" style="background:#ffe8e8;color:#a62d35">Ja</div><b>Java</b><p>Байгууллагын систем, серверийн программ болон Android хөгжүүлэлтэд хэрэглэнэ.</p><span class="tag">Backend</span><span class="tag">Apps</span></article>
+    <article class="card"><div class="lang-icon" style="background:#f0e8ff;color:#6941a5">C#</div><b>C#</b><p>Unity тоглоом хөгжүүлэлт, desktop болон веб систем бүтээхэд ашигладаг.</p><span class="tag">Unity</span><span class="tag">Software</span></article>
+    <article class="card"><div class="lang-icon" style="background:#ffe8f2;color:#a52c69">PHP</div><b>PHP</b><p>Вэбсайтын сервер талын программчлал болон динамик хуудас бүтээхэд ашиглана.</p><span class="tag">Web</span><span class="tag">Backend</span></article>
+  </div>
+</section>
+<section id="compare">
+  <div class="eyebrow">03 / COMPARISON</div>
+  <h2>Хэлнүүдийн харьцуулалт</h2>
+  <p>Төслийн зорилгоос хамаарч тохирох программчлалын хэлийг сонгодог.</p>
+  <div class="table-wrap card" style="padding:0;margin-top:18px">
+    <table><thead><tr><th>Хэл</th><th>Гол хэрэглээ</th><th>Онцлог</th></tr></thead>
+    <tbody>
+      <tr><td><b>Python</b></td><td>AI, Data</td><td>Ойлгомжтой</td></tr>
+      <tr><td><b>JavaScript</b></td><td>Web</td><td>Интерактив</td></tr>
+      <tr><td><b>C++</b></td><td>Систем, тоглоом</td><td>Өндөр хурд</td></tr>
+      <tr><td><b>Java</b></td><td>Enterprise, Android</td><td>Олон платформ</td></tr>
+      <tr><td><b>C#</b></td><td>Тоглоом, программ</td><td>.NET экосистем</td></tr>
+      <tr><td><b>PHP</b></td><td>Web backend</td><td>Сервер тал</td></tr>
+    </tbody></table>
+  </div>
+  <h3>Кодын жишээ — Python</h3>
+  <pre class="code"><span style="color:#b9a6ff"># Энгийн мэндчилгээ</span>
+name = <span style="color:#86efac">"World"</span>
+print(<span style="color:#86efac">"Hello, "</span> + name)
+<span style="color:#94a3b8"># Үр дүн: Hello, World</span></pre>
+  <p>Энэ жишээнд <b>print()</b> функц нь дэлгэц дээр мэдээлэл хэвлэж байна. <b>name</b> нь текстэн өгөгдөл хадгалсан хувьсагч юм.</p>
+</section>
+<section id="quiz" class="white">
+  <div class="eyebrow">04 / KNOWLEDGE CHECK</div>
+  <h2>Мэдлэгээ сорьцгооё!</h2>
+  <p>10 асуултад хариулж, программчлалын хэлний талаарх мэдлэгээ шалгаарай.</p>
+  <div class="card quiz">
+    <div class="quiz-top"><span id="progress">Асуулт 1 / 10</span><span id="score">Оноо: 0</span></div>
+    <div class="progress"><div id="bar"></div></div>
+    <div id="question"></div><div id="options"></div>
+    <div id="feedback" aria-live="polite"></div>
+    <button id="next" class="primary" style="width:100%;margin-top:18px" disabled>Дараагийн асуулт →</button>
+    <div id="result" class="result" hidden><div style="font-size:42px">🏆</div><b>Сорил дууслаа!</b><div id="final" class="result-score"></div><p id="comment"></p><button id="restart" class="primary">Дахин оролдох ↻</button></div>
+  </div>
+</section>
+<section>
+  <div class="fact-box">
+    <div class="eyebrow" style="color:#c9c3ff">DID YOU KNOW?</div>
+    <h2>Сонирхолтой баримтууд</h2>
+    <ul>
+      <li>Python хэл нь Monty Python нэртэй инээдмийн нэвтрүүлгээс нэрээ авсан.</li>
+      <li>JavaScript болон Java нь нэр төстэй боловч тусдаа программчлалын хэлнүүд юм.</li>
+      <li>Программчлалын хэлний үндэс нь логик сэтгэлгээ, алгоритм, асуудал шийдвэрлэх чадвар юм.</li>
+    </ul>
+  </div>
+</section>
+</main>
+<footer><strong>CODE<span style="color:#c4b5fd">WORLD</span></strong><p>Технологийг ойлгож, ирээдүйг бүтээ.</p><small>© 2026 · Programming Languages Educational Website</small></footer>
+<script>
+const questions=[
+{q:'Python хэлний гол давуу тал юу вэ?',a:['Зөвхөн тоглоом бүтээдэг','Энгийн, ойлгомжтой бичиглэлтэй','Зөвхөн утсанд ажилладаг','Интернет шаарддаг'],c:1,e:'Python нь уншихад ойлгомжтой, бичиглэл энгийн хэл юм.'},
+{q:'Вэбсайтыг интерактив болгоход аль хэлийг өргөн ашигладаг вэ?',a:['JavaScript','C++','PHP','Assembly'],c:0,e:'JavaScript нь вэбийн интерактив үйлдлүүдийг хариуцдаг.'},
+{q:'AI болон өгөгдлийн шинжилгээнд өргөн хэрэглэгддэг хэл аль вэ?',a:['HTML','Python','CSS','SQL'],c:1,e:'Python нь AI, машин сургалт, өгөгдлийн шинжилгээнд өргөн хэрэглэгддэг.'},
+{q:'Алгоритм гэж юу вэ?',a:['Компьютерын дэлгэц','Өгөгдлийн сан','Асуудал шийдвэрлэх алхмуудын дараалал','Программчлалын төхөөрөмж'],c:2,e:'Алгоритм бол тодорхой зорилгод хүрэх дараалсан зааврууд юм.'},
+{q:'C++ хэлний түгээмэл хэрэглээ аль вэ?',a:['Зөвхөн текст бичих','Систем болон тоглоом хөгжүүлэх','Зөвхөн зураг засах','Зөвхөн хүснэгт үүсгэх'],c:1,e:'C++ нь өндөр гүйцэтгэл шаарддаг систем, тоглоомд хэрэглэгддэг.'},
+{q:'Variable буюу хувьсагч ямар үүрэгтэй вэ?',a:['Өгөгдөл хадгалах','Компьютер унтраах','Интернет холбох','Зураг зурах'],c:0,e:'Хувьсагч нь программын өгөгдлийг хадгалдаг.'},
+{q:'JavaScript болон Java-ийн тухай аль нь зөв вэ?',a:['Ижил хэл','Java нь JavaScript-ийн хувилбар','Хоёр тусдаа хэл','Хоёулаа зөвхөн HTML'],c:2,e:'Нэр нь төстэй ч хэрэглээ, бүтэц нь өөр хоёр хэл юм.'},
+{q:'Loop ямар үүрэгтэй вэ?',a:['Үйлдлийг давтах','Текст устгах','Файл татах','Компьютер асаах'],c:0,e:'Loop нь тодорхой нөхцөлөөр үйлдлийг давтан гүйцэтгэнэ.'},
+{q:'C# хэлний түгээмэл хэрэглээ аль вэ?',a:['Unity тоглоом хөгжүүлэлт','Зөвхөн вэб загвар','Зөвхөн мэдээлэл хайх','Зөвхөн видео тоглуулах'],c:0,e:'C# нь Unity дээр тоглоом бүтээхэд түгээмэл ашиглагддаг.'},
+{q:'Программчлалын хэл сонгохдоо юуг анхаарах хэрэгтэй вэ?',a:['Зөвхөн нэрийг нь','Зөвхөн өнгийг нь','Төслийн зорилго, хэрэгцээг','Хамгийн урт кодыг'],c:2,e:'Хэлний сонголт нь төслийн зорилго, шаардлагаас хамаарна.'}
+];
+let index=0,score=0,answered=false;
+const el=id=>document.getElementById(id);
+function render(){
+ answered=false;const q=questions[index];
+ el('progress').textContent=`Асуулт ${index+1} / ${questions.length}`;
+ el('score').textContent='Оноо: '+score;
+ el('bar').style.width=((index+1)/questions.length*100)+'%';
+ el('question').textContent=q.q;el('feedback').textContent='';el('options').innerHTML='';
+ q.a.forEach((v,i)=>{const b=document.createElement('button');b.className='option';b.textContent=String.fromCharCode(65+i)+'. '+v;
+ b.addEventListener('click',()=>{if(answered)return;answered=true;
+ [...el('options').children].forEach((node,j)=>{node.disabled=true;if(j===q.c)node.classList.add('correct');else if(j===i)node.classList.add('wrong')});
+ if(i===q.c){score++;el('feedback').textContent='✓ Зөв хариуллаа! '+q.e;el('feedback').style.color='#25845d'}
+ else{el('feedback').textContent='✕ Зөв хариулт: '+q.a[q.c]+'. '+q.e;el('feedback').style.color='#bb594a'}
+ el('score').textContent='Оноо: '+score;el('next').disabled=false;
+ });el('options').appendChild(b)});
+ el('next').disabled=true;el('next').textContent=index===9?'Үр дүн харах →':'Дараагийн асуулт →';
+}
+el('next').addEventListener('click',()=>{if(!answered)return;if(index<9){index++;render()}else{
+ el('question').hidden=true;el('options').hidden=true;el('feedback').hidden=true;el('next').hidden=true;el('result').hidden=false;
+ el('final').textContent=score+'/10';el('comment').textContent=score>=9?'Маш сайн! Та сэдвийг маш сайн ойлгожээ.':score>=6?'Сайн байна! Мэдлэгээ дахин бататгаарай.':'Дахин уншаад оролдоорой. Та чадна!';
+}});
+el('restart').addEventListener('click',()=>{index=0;score=0;el('question').hidden=false;el('options').hidden=false;el('feedback').hidden=false;el('next').hidden=false;el('result').hidden=true;render()});
+render();
+</script>
+</body>
+</html>
